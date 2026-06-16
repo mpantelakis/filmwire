@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <script src="index.js" defer></script>
+    <title>FilmWire</title>
+  </head>
+  <body>
+    <div class="header">Welcome to FilmWire!</div>
+    <div class="main-content">
+      <div class="sidebar">
+        <div class="sidebar-section">
+          <div class="view-mode-container">
+            <button type="button" class="mode-btn active" id="all-movies-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                <path
+                  fill="currentColor"
+                  d="M0 96c0-35.3 28.7-64 64-64h384c35.3 0 64 28.7 64 64v320c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64zm48 272v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16H64c-8.8 0-16 7.2-16 16m368-16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16zM48 240v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16H64c-8.8 0-16 7.2-16 16m368-16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16zM48 112v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16H64c-8.8 0-16 7.2-16 16m368-16c-8.8 0-16 7.2-16 16v32c0 8.8 7.2 16 16 16h32c8.8 0 16-7.2 16-16v-32c0-8.8-7.2-16-16-16zm-256 32v64c0 17.7 14.3 32 32 32h128c17.7 0 32-14.3 32-32v-64c0-17.7-14.3-32-32-32H192c-17.7 0-32 14.3-32 32m32 160c-17.7 0-32 14.3-32 32v64c0 17.7 14.3 32 32 32h128c17.7 0 32-14.3 32-32v-64c0-17.7-14.3-32-32-32z"
+                />
+              </svg>
+              All Movies
+            </button>
+            <button type="button" class="mode-btn" id="recommendations-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -32 576 576">
+                <path
+                  fill="currentColor"
+                  d="M316.9 18c-5.3-11-16.5-18-28.8-18s-23.4 7-28.8 18L195 150.3L51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329l-24.6 145.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5l128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329l104.2-103.1c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7l-143.7-21.2z"
+                />
+              </svg>
+              For You
+            </button>
+          </div>
+        </div>
+        <hr class="sidebar-divider" />
+        <div class="sidebar-section">
+          <div class="section-title">Search Database</div>
+          <form class="search" id="search-form">
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Search for movies..."
+            />
+            <button type="submit" id="search-submit-btn" aria-label="Search">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                <path
+                  fill="currentColor"
+                  d="M416 208c0 45.9-14.9 88.3-40 122.7l126.6 126.7c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0s208 93.1 208 208M208 352a144 144 0 1 0 0-288a144 144 0 1 0 0 288"
+                />
+              </svg>
+            </button>
+          </form>
+        </div>
+        <hr class="sidebar-divider" />
+        <div class="sidebar-section">
+          <div class="section-title">Search Database by Tag</div>
+          <form class="search" id="search-form-by-tag">
+            <input
+              type="text"
+              id="search-input-by-tag"
+              placeholder="Search for movies..."
+            />
+            <button
+              type="submit"
+              id="search-by-tag-submit-btn"
+              aria-label="Search"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                <path
+                  fill="currentColor"
+                  d="M416 208c0 45.9-14.9 88.3-40 122.7l126.6 126.7c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0s208 93.1 208 208M208 352a144 144 0 1 0 0-288a144 144 0 1 0 0 288"
+                />
+              </svg>
+            </button>
+          </form>
+        </div>
+        <hr class="sidebar-divider" />
+        <div class="sidebar-section">
+          <div class="section-title">Add New Movie</div>
+          <form class="movie-form" id="add-movie-form">
+            <input
+              type="text"
+              id="movie-title"
+              placeholder="Movie Title"
+              required
+            />
+            <input
+              type="text"
+              id="release-year"
+              placeholder="Release Year"
+              required
+              min="1888"
+              max="2030"
+            />
+
+            <div class="genre-input-group">
+              <input
+                type="text"
+                id="genre"
+                placeholder="Genre (e.g. Action|Sci-Fi)"
+                required
+              />
+              <small class="input-hint"
+                >Separate multiple genres with a pipe symbol ( | )</small
+              >
+            </div>
+
+            <button type="submit" id="submit-btn">Submit Movie</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="movie-list">
+        <table class="movies-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Release Year</th>
+              <th>Genres</th>
+              <th>Average Rating</th>
+              <th>Your Rating</th>
+            </tr>
+          </thead>
+          <tbody id="movies-table-body"></tbody>
+        </table>
+        <div class="pagination">
+          <button class="page-btn" id="prev-page-btn" disabled>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="1.4em"
+              height="1.4em"
+              viewBox="-32 0 512 512"
+            >
+              <path
+                fill="currentColor"
+                d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.2 288H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H109.3l105.3-105.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"
+              />
+            </svg>
+          </button>
+          <button class="page-btn" id="next-page-btn">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="1.4em"
+              height="1.4em"
+              viewBox="-32 0 512 512"
+            >
+              <path
+                fill="currentColor"
+                d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224H32c-17.7 0-32 14.3-32 32s14.3 32 32 32h306.7L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
